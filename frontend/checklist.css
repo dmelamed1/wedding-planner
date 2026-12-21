@@ -1,0 +1,53 @@
+.checklist-page { color: #454f3e; }
+.checklist-page .sidebar { flex-shrink: 0; }
+.checklist-main { width: 100%; max-width: 1400px; }
+.checklist-main h1 { font-weight: normal; }
+.checklist-card { background: #fff; padding: 26px; border: 1px solid #e6e4db; border-radius: 12px; margin-bottom: 24px; }
+.checklist-card h2 { font-family: Georgia, serif; font-weight: normal; font-size: 23px; margin: 0; }
+.checklist-page button { font-family: inherit; font-size: 13px; cursor: pointer; }
+.checklist-page button:disabled, .checklist-page input:disabled, .checklist-page select:disabled { opacity: .55; cursor: wait; }
+.checklist-page :focus-visible { outline: 3px solid #a5b296; outline-offset: 3px; }
+.checklist-page [hidden] { display: none !important; }
+#form-tarea { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.checklist-campo { min-width: 0; }
+.checklist-campo:first-child { flex: 1 1 260px; }
+.checklist-campo:nth-child(2) { flex: 0 1 150px; }
+.checklist-campo label { display: block; color: #737d6c; font-size: 12px; margin-bottom: 8px; }
+.checklist-campo input, .checklist-campo select { width: 100%; height: 43px; padding: 10px 12px; border: 1px solid #dedfd5; border-radius: 8px; font: inherit; font-size: 14px; background: #fff; color: #454f3e; }
+.checklist-button { border: 1px solid #dedfd5; background: #fff; color: #65735a; border-radius: 7px; padding: 11px 13px; }
+.checklist-button:hover { background: #f1f3ec; }
+.checklist-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.checklist-filtros { border: 0; display: flex; background: #f2f3ed; border-radius: 8px; padding: 4px; gap: 3px; }
+.checklist-filtros button { background: transparent; color: #7c8672; border: 0; padding: 9px 17px; border-radius: 6px; }
+.checklist-filtros button[aria-pressed="true"] { background: #6c7d61; color: #fff; }
+.checklist-progreso { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 22px 0 18px; }
+.checklist-progreso p { color: #7b8571; font-size: 13px; }
+.checklist-progreso progress { width: 160px; height: 7px; border: 0; border-radius: 10px; overflow: hidden; appearance: none; background: #eeeae3; accent-color: #829575; }
+.checklist-progreso progress::-webkit-progress-bar { background: #eeeae3; }
+.checklist-progreso progress::-webkit-progress-value { background: #829575; border-radius: 10px; }
+.checklist-progreso progress::-moz-progress-bar { background: #829575; }
+#lista-tareas { list-style: none; margin: 0; padding: 0; }
+.checklist-fila { display: flex; align-items: center; gap: 12px; padding: 17px 0; border-top: 1px solid #eeeee7; }
+.checklist-tarea { display: flex; align-items: center; gap: 13px; flex: 1; min-width: 0; cursor: pointer; }
+.checklist-tarea input { width: 19px; height: 19px; flex-shrink: 0; accent-color: #718367; cursor: pointer; }
+.checklist-texto { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.checklist-fila.hecha .checklist-texto { text-decoration: line-through; color: #9ba293; }
+.checklist-responsable { background: #f1f3ed; color: #7d8b6e; border-radius: 16px; padding: 5px 10px; font-size: 11px; white-space: nowrap; }
+.checklist-acciones { display: flex; gap: 7px; }
+.checklist-acciones button { background: transparent; border: 0; color: #849078; padding: 7px; font-size: 12px; border-radius: 5px; }
+.checklist-acciones button:hover { background: #f2f3ed; }
+.checklist-acciones button[data-accion="eliminar"] { color: #ac7a69; }
+.checklist-nota { font-size: 11px; line-height: 1.6; color: #929989; margin-top: 18px; }
+.checklist-vacia { text-align: center; padding: 40px 14px; color: #8d9783; font-size: 14px; line-height: 1.7; }
+.checklist-error { font-size: 13px; color: #ad604c; margin-top: 14px; line-height: 1.6; }
+.checklist-error:empty { display: none; }
+.checklist-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 650px) {
+  .checklist-main { padding: 20px 14px; }
+  .checklist-card { padding: 20px; }
+  .checklist-fila { flex-wrap: wrap; }
+  .checklist-tarea { flex-basis: calc(100% - 90px); }
+  .checklist-acciones { margin-left: 25px; }
+  #form-tarea .boton-agregar { flex: 1; }
+  .checklist-campo:nth-child(2) { flex: 1 1 100px; }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checklist · Wedding Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/checklist.css?v=1">
+  <link rel="stylesheet" href="/static/session.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+<body data-seccion="checklist" class="checklist-page">
+  <aside class="sidebar">
+    <h2>Wedding Planner</h2>
+    <nav aria-label="Secciones">
+      <a href="/">Invitados</a>
+      <a href="/mesas/vista">Mesas</a>
+      <a href="/proveedores/vista">Proveedores</a>
+      <a href="/presupuesto/vista">Presupuesto</a>
+      <a href="/checklist/vista" class="activo" aria-current="page">Checklist</a>
+    </nav>
+  </aside>
+  <main class="contenido checklist-main">
+    <header><div><h1>Checklist de la boda</h1><p>Una tarea a la vez, cada vez más cerca.</p></div></header>
+
+    <section class="checklist-card" aria-labelledby="titulo-formulario" data-edicion>
+      <h2 id="titulo-formulario">Agregar tarea</h2>
+      <form id="form-tarea">
+        <div class="checklist-campo"><label for="tarea-titulo">Qué hay que hacer</label><input id="tarea-titulo" required maxlength="180" placeholder="Ej. Confirmar el catering" autocomplete="off"></div>
+        <div class="checklist-campo"><label for="tarea-responsable">A cargo de</label><select id="tarea-responsable"><option value="ambos">Ambos</option><option value="novio">Novio</option><option value="novia">Novia</option></select></div>
+        <button type="submit" class="boton-agregar" id="guardar-tarea">+ Agregar tarea</button>
+        <button type="button" class="checklist-button" id="cancelar-edicion" hidden>Cancelar</button>
+      </form>
+      <p id="error-formulario" class="checklist-error" role="alert"></p>
+    </section>
+
+    <section class="checklist-card" aria-labelledby="titulo-lista">
+      <div class="checklist-heading">
+        <h2 id="titulo-lista">Todas las tareas</h2>
+        <fieldset id="filtros-tareas" class="checklist-filtros">
+          <legend class="checklist-sr-only">Filtrar por responsable</legend>
+          <button type="button" data-responsable="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-responsable="novio" aria-pressed="false">Novio</button>
+          <button type="button" data-responsable="novia" aria-pressed="false">Novia</button>
+        </fieldset>
+      </div>
+      <div class="checklist-progreso"><p id="resumen-tareas" role="status">Cargando tareas…</p><progress id="progreso-tareas" value="0" max="1" aria-label="Tareas completadas del filtro"></progress></div>
+      <p id="error-lista" class="checklist-error" role="alert"></p>
+      <button id="reintentar-tareas" type="button" class="checklist-button" hidden>Volver a cargar</button>
+      <ul id="lista-tareas" aria-label="Tareas de la boda" aria-busy="true"></ul>
+      <p class="checklist-nota">Las tareas asignadas a Ambos aparecen en los dos filtros y se completan una sola vez.</p>
+    </section>
+  </main>
+  <script src="/static/checklist.js?v=2-auth" type="module"></script>
+</body>
+</html>

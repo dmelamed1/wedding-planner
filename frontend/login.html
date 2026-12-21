@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu cuenta · Wedding Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/session.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <p class="cuenta-eyebrow">WEDDING PLANNER</p>
+    <h1>Todo para su gran día</h1>
+    <p class="cuenta-intro">Un mismo plan, compartido con quienes vos elijas.</p>
+    <div class="login-tabs" aria-label="Acceso a tu cuenta">
+      <button type="button" id="tab-login" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" id="tab-registro" aria-pressed="false">Crear cuenta</button>
+    </div>
+    <form id="form-login" class="cuenta-form">
+      <label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" maxlength="254" required>
+      <label for="login-password">Contraseña</label><input id="login-password" type="password" autocomplete="current-password" maxlength="256" required>
+      <button class="boton-agregar" type="submit">Iniciar sesión</button>
+      <button class="auth-link" id="olvido-password" type="button">Olvidé mi contraseña</button>
+    </form>
+    <form id="form-registro" class="cuenta-form" hidden>
+      <label for="registro-nombre">Tu nombre</label><input id="registro-nombre" autocomplete="name" maxlength="120" required>
+      <label for="registro-email">Email</label><input id="registro-email" type="email" autocomplete="username" maxlength="254" required>
+      <label for="registro-password">Contraseña</label><input id="registro-password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required aria-describedby="ayuda-password">
+      <small id="ayuda-password">Usá al menos 10 caracteres. Podés usar una frase.</small>
+      <label for="registro-repetir">Repetir contraseña</label><input id="registro-repetir" type="password" autocomplete="new-password" minlength="10" maxlength="256" required>
+      <button class="boton-agregar" type="submit">Crear mi cuenta</button>
+    </form>
+    <form id="form-recuperacion" class="cuenta-form" hidden>
+      <h2>Recuperar contraseña</h2><p class="cuenta-intro">Te enviaremos un enlace para elegir una contraseña nueva.</p>
+      <label for="recuperacion-email">Email</label><input id="recuperacion-email" type="email" autocomplete="username" maxlength="254" required>
+      <button class="boton-agregar" type="submit">Enviar enlace</button>
+      <button type="button" class="auth-link" data-volver>Volver a iniciar sesión</button>
+    </form>
+    <form id="form-restablecer" class="cuenta-form" hidden>
+      <h2>Elegí tu nueva contraseña</h2>
+      <label for="nueva-password">Contraseña nueva</label><input id="nueva-password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required>
+      <small>Usá al menos 10 caracteres. Podés usar una frase.</small>
+      <label for="repetir-password">Repetir contraseña</label><input id="repetir-password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required>
+      <button class="boton-agregar" type="submit">Guardar contraseña</button>
+      <button type="button" class="auth-link" data-volver>Pedir otro enlace</button>
+    </form>
+    <section id="confirmar-email" class="cuenta-form" hidden>
+      <h2>Confirmar tu email</h2><p id="confirmar-cuenta" class="cuenta-intro"></p>
+      <button type="button" id="confirmar-verificacion" class="boton-agregar">Confirmar email</button>
+      <button type="button" id="cambiar-cuenta" class="auth-link">Iniciar sesión con otra cuenta</button>
+    </section>
+    <p id="login-mensaje" class="auth-mensaje" role="status"></p>
+    <p id="login-error" class="cuenta-error" role="alert"></p>
+    <p class="cuenta-ayuda">Después podés crear una boda o unirte con el código que te compartieron.</p>
+  </main>
+  <script src="/static/login.js" type="module"></script>
+</body>
+</html>

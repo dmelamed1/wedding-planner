@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi boda y accesos · Wedding Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/session.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+<body class="cuenta-page">
+  <aside class="sidebar"><h2>Wedding Planner</h2><nav aria-label="Secciones">
+    <a href="/">Invitados</a><a href="/mesas/vista">Mesas</a><a href="/proveedores/vista">Proveedores</a>
+    <a href="/presupuesto/vista">Presupuesto</a><a href="/checklist/vista">Checklist</a>
+  </nav></aside>
+  <main class="contenido cuenta-main">
+    <header><div><p class="cuenta-eyebrow">JUNTOS, CADA DETALLE</p><h1>Mi boda y accesos</h1><p id="cuenta-saludo"></p></div></header>
+    <p id="cuenta-error" class="cuenta-error" role="alert"></p>
+    <section id="verificacion-pendiente" class="cuenta-aviso" hidden>
+      <h2>Confirmá tu email para continuar</h2>
+      <p>Enviaremos el enlace a <strong id="correo-pendiente"></strong>. Tus bodas y datos guardados se conservan; estarán disponibles cuando confirmes el correo.</p>
+      <button id="reenviar-verificacion" type="button" class="boton-agregar">Enviar enlace de verificación</button>
+      <p id="estado-verificacion" role="status"></p>
+    </section>
+    <div id="cuenta-organizacion">
+    <section id="reserva-boda" class="cuenta-aviso" hidden>
+      <h2>Tus datos guardados te esperan</h2>
+      <p>Ya hay una boda reservada para tu email. Ingresá el código de acceso inicial en “Unirme a una boda” para recuperar tus invitados, mesas y el resto de tu organización.</p>
+    </section>
+    <section class="cuenta-card"><h2>Mis bodas</h2><div id="mis-bodas" class="cuenta-bodas"></div></section>
+    <div class="cuenta-grid">
+      <section class="cuenta-card"><h2>Crear una boda</h2><p>Empezá una organización nueva.</p>
+        <form id="form-crear-boda" class="cuenta-form"><label for="boda-nombre">Nombre de la boda</label>
+          <input id="boda-nombre" maxlength="120" placeholder="Ej. Ana y Lucas" required><button class="boton-agregar">Crear boda</button>
+        </form>
+      </section>
+      <section class="cuenta-card"><h2>Unirme a una boda</h2><p>Usá el email al que te invitaron y el código que te compartieron.</p>
+        <form id="form-unirse" class="cuenta-form"><label for="boda-codigo">Código de invitación o acceso inicial</label>
+          <input id="boda-codigo" minlength="8" maxlength="128" autocomplete="off" spellcheck="false" required><button class="boton-agregar">Unirme a la boda</button>
+        </form>
+      </section>
+    </div>
+    <section id="administrar-accesos" class="cuenta-card" hidden>
+      <h2>Compartir esta boda</h2><p>Los dos novios pueden organizar todas las secciones. Para una wedding planner, elegí qué puede ver y editar.</p>
+      <form id="form-invitar" class="cuenta-form">
+        <label for="invitacion-email">Email de la persona invitada</label><input id="invitacion-email" type="email" maxlength="254" required>
+        <label for="invitacion-rol">Invitar como</label><select id="invitacion-rol"><option value="pareja">Mi pareja · acceso completo</option><option value="planner">Wedding planner</option></select>
+        <fieldset id="permisos-invitacion" hidden><legend>Permisos de la wedding planner</legend><div id="opciones-permisos" class="cuenta-permisos"></div></fieldset>
+        <button class="boton-agregar">Generar código</button>
+      </form>
+      <div id="codigo-creado" class="cuenta-aviso" hidden>
+        <strong>Código listo para compartir</strong><p>Vence en 7 días y sirve una sola vez. Compartilo con la persona invitada; no se envía por email automáticamente.</p>
+        <label for="invitacion-codigo">Código</label><textarea id="invitacion-codigo" rows="2" readonly spellcheck="false"></textarea><button id="copiar-codigo" type="button" class="session-salir">Copiar código</button><p id="estado-copia" role="status"></p>
+      </div>
+      <h3>Personas con acceso</h3><div id="lista-miembros"></div>
+      <h3>Invitaciones</h3><div id="lista-invitaciones"></div>
+    </section>
+    </div>
+  </main>
+  <script src="/static/cuenta.js" type="module"></script>
+</body>
+</html>

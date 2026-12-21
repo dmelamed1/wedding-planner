@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proveedores · Wedding Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/presupuesto.css?v=3-proveedores">
+  <link rel="stylesheet" href="/static/proveedores.css?v=1">
+  <link rel="stylesheet" href="/static/session.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+<body data-seccion="proveedores" class="presupuesto-page proveedores-page">
+  <aside class="sidebar">
+    <h2>Wedding Planner</h2>
+    <nav aria-label="Secciones">
+      <a href="/">Invitados</a><a href="/mesas/vista">Mesas</a>
+      <a href="/proveedores/vista" class="activo" aria-current="page">Proveedores</a>
+      <a href="/presupuesto/vista">Presupuesto</a><a href="/checklist/vista">Checklist</a>
+    </nav>
+  </aside>
+  <main class="contenido presupuesto-main">
+    <header><div><p class="pres-eyebrow">EL EQUIPO DETRÁS DEL GRAN DÍA</p><h1>Proveedores de su boda</h1><p>Contactos, acuerdos y pagos, en un mismo lugar.</p></div><button id="nuevo-proveedor" data-edicion class="boton-agregar" disabled>+ Agregar proveedor</button></header>
+    <p id="proveedores-error" class="pres-error-banner" role="alert" hidden></p>
+    <button id="proveedores-reintentar" type="button" class="pres-button" hidden>Volver a cargar</button>
+
+    <section class="pres-overview" aria-label="Resumen de proveedores del filtro">
+      <article><span>Proveedores en esta vista</span><strong id="prov-total">—</strong><small>El equipo que están organizando</small></article>
+      <article><span>Contratados o finalizados</span><strong id="prov-contratados">—</strong><small>Con el precio incorporado al presupuesto</small></article>
+      <article><span>Con saldo pendiente</span><strong id="prov-pendientes">—</strong><small>Proveedores con importe por pagar</small></article>
+    </section>
+
+    <section class="prov-filtros" aria-label="Buscar y filtrar proveedores">
+      <div><label for="prov-buscar">Buscar proveedor</label><input id="prov-buscar" type="search" placeholder="Nombre, contacto, teléfono o notas…" autocomplete="off"></div>
+      <div><label for="prov-filtrar-categoria">Categoría</label><select id="prov-filtrar-categoria"><option value="todos">Todas</option></select></div>
+      <div><label for="prov-filtrar-estado">Estado</label><select id="prov-filtrar-estado"><option value="todos">Todos</option></select></div>
+      <div><label for="prov-filtrar-pago">Pagos</label><select id="prov-filtrar-pago"><option value="todos">Todos</option><option value="sin_pagos">Sin pagos</option><option value="parcial">Pago parcial</option><option value="pagado">Pagado</option></select></div>
+      <div><label for="prov-filtrar-moneda">Moneda</label><select id="prov-filtrar-moneda"><option value="todos">Todas</option><option value="ARS">ARS</option><option value="USD">USD</option><option value="EUR">EUR</option></select></div>
+    </section>
+    <p id="prov-resultados" class="prov-resultados" role="status">Cargando proveedores…</p>
+    <section id="proveedores-lista" class="prov-grid" aria-label="Proveedores" aria-busy="true"></section>
+    <p class="pres-footnote">Los proveedores contratados o finalizados se reflejan automáticamente en Presupuesto. Los pagos registrados siempre cuentan como pagados. Si descartás un proveedor, su saldo deja de contar, pero sus pagos se conservan.</p>
+  </main>
+
+  <dialog id="dialog-proveedor" class="pres-dialog" aria-labelledby="titulo-proveedor">
+    <form id="form-proveedor">
+      <h2 id="titulo-proveedor">Agregar proveedor</h2>
+      <label for="proveedor-nombre">Nombre del proveedor</label><input id="proveedor-nombre" required maxlength="120" placeholder="Ej. Salón Las Rosas">
+      <div class="pres-form-grid">
+        <div><label for="proveedor-categoria">Categoría</label><select id="proveedor-categoria" required></select></div>
+        <div><label for="proveedor-estado">Estado</label><select id="proveedor-estado" required></select></div>
+      </div>
+      <label for="proveedor-contacto">Persona de contacto</label><input id="proveedor-contacto" maxlength="120" placeholder="Ej. Mariana Pérez">
+      <div class="pres-form-grid">
+        <div><label for="proveedor-telefono">Teléfono</label><input id="proveedor-telefono" type="tel" maxlength="60"></div>
+        <div><label for="proveedor-email">Email</label><input id="proveedor-email" type="email" maxlength="254"></div>
+        <div><label for="proveedor-precio">Precio total acordado</label><input id="proveedor-precio" type="number" min="0" step="0.01" value="0" required></div>
+        <div><label for="proveedor-moneda">Moneda</label><select id="proveedor-moneda"><option value="ARS">Pesos (ARS)</option><option value="USD">Dólares (USD)</option><option value="EUR">Euros (EUR)</option></select></div>
+      </div>
+      <p id="proveedor-moneda-nota" class="pres-small"></p>
+      <label for="proveedor-cargo">A cargo de</label><select id="proveedor-cargo"><option value="compartido">Compartido (50 % cada uno)</option><option value="novio">Novio</option><option value="novia">Novia</option></select>
+      <label for="proveedor-notas">Notas y detalles del servicio</label><textarea id="proveedor-notas" maxlength="2000" rows="3"></textarea>
+      <p class="pres-small">El precio cuenta en Presupuesto al marcar Contratado o Finalizado. Para USD o EUR, configurá antes la cotización manual en <a href="/presupuesto/vista">Presupuesto</a>.</p>
+      <p id="error-proveedor" class="pres-form-error" role="alert"></p>
+      <div class="pres-form-actions"><button type="button" class="pres-button" data-cerrar>Cancelar</button><button type="submit" class="boton-agregar">Guardar proveedor</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-pagos" class="pres-dialog prov-dialog-pagos" aria-labelledby="titulo-pagos">
+    <div class="prov-pagos-heading"><h2 id="titulo-pagos">Pagos del proveedor</h2><button type="button" class="pres-button" id="editar-desde-pagos" data-edicion>Editar proveedor</button></div>
+    <p id="pagos-resumen" class="prov-pagos-resumen"></p>
+    <ul id="pagos-lista" class="prov-pagos-lista" aria-label="Historial de pagos"></ul>
+    <h3 data-edicion>Registrar pago parcial</h3>
+    <p id="pagos-aviso" class="pres-small"></p>
+    <form id="form-pago" data-edicion>
+      <div class="pres-form-grid">
+        <div><label for="pago-importe" id="pago-importe-label">Importe</label><input id="pago-importe" type="number" min="0.01" step="0.01" required></div>
+        <div><label for="pago-fecha">Fecha de pago</label><input id="pago-fecha" type="date" required></div>
+      </div>
+      <label for="pago-medio">Medio de pago (opcional)</label><input id="pago-medio" maxlength="60" placeholder="Ej. Transferencia, efectivo">
+      <label for="pago-nota">Nota (opcional)</label><input id="pago-nota" maxlength="500" placeholder="Ej. Seña del 30 %">
+      <p id="error-pago" class="pres-form-error" role="alert"></p>
+      <div class="pres-form-actions"><button type="submit" id="registrar-pago" class="boton-agregar">Registrar pago</button></div>
+    </form>
+    <div class="pres-form-actions"><button type="button" class="pres-button" data-cerrar>Cerrar</button></div>
+  </dialog>
+  <script type="module" src="/static/proveedores.js?v=1"></script>
+</body>
+</html>

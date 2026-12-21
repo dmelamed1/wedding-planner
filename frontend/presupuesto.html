@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presupuesto · Wedding Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/presupuesto.css?v=1">
+  <link rel="stylesheet" href="/static/session.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+<body data-seccion="presupuesto" class="presupuesto-page">
+  <aside class="sidebar">
+    <h2>Wedding Planner</h2>
+    <nav aria-label="Secciones">
+      <a href="/">Invitados</a>
+      <a href="/mesas/vista">Mesas</a>
+      <a href="/proveedores/vista">Proveedores</a>
+      <a href="/presupuesto/vista" class="activo" aria-current="page">Presupuesto</a>
+      <a href="/checklist/vista">Checklist</a>
+    </nav>
+  </aside>
+  <main class="contenido presupuesto-main">
+    <header>
+      <div><p class="pres-eyebrow">CADA DETALLE CUENTA</p><h1>El presupuesto de su boda</h1><p>Todos los gastos, un mismo plan.</p></div>
+      <div class="pres-header-actions">
+        <button id="abrir-configuracion" data-edicion class="pres-button" disabled>Configurar presupuesto</button>
+        <button id="agregar-gasto" data-edicion class="boton-agregar" disabled>+ Agregar gasto</button>
+      </div>
+    </header>
+
+    <div id="pres-error" class="pres-error-banner" role="alert" hidden></div>
+    <button id="reintentar" class="pres-button" hidden>Volver a cargar</button>
+
+    <section class="pres-overview" aria-label="Resumen del presupuesto">
+      <article><span>Presupuesto total · ARS</span><strong id="resumen-total">—</strong><small>El total que quieren destinar a la boda</small></article>
+      <article><span>Ya pagado · ARS</span><strong id="resumen-pagado">—</strong><small>Según el filtro seleccionado</small></article>
+      <article><span>Por pagar · ARS</span><strong id="resumen-pendiente">—</strong><small>Gastos pendientes del filtro</small></article>
+    </section>
+
+    <section class="pres-chart-card" aria-labelledby="distribucion-titulo">
+      <div class="pres-section-heading">
+        <div><h2 id="distribucion-titulo">¿Cómo se distribuye?</h2><p>Gastos pagados y pendientes, por categoría.</p></div>
+        <fieldset class="pres-filters" id="filtros-cargo">
+          <legend class="pres-sr-only">Filtrar por responsable del gasto</legend>
+          <button type="button" data-cargo="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-cargo="novio" aria-pressed="false">Novio</button>
+          <button type="button" data-cargo="novia" aria-pressed="false">Novia</button>
+          <button type="button" data-cargo="compartido" aria-pressed="false">Compartido</button>
+        </fieldset>
+      </div>
+      <div class="pres-chart-layout">
+        <div class="pres-wheel-wrap">
+          <svg id="pres-rueda" viewBox="0 0 400 400" role="img" aria-labelledby="rueda-titulo rueda-descripcion">
+            <title id="rueda-titulo">Distribución del presupuesto</title>
+            <desc id="rueda-descripcion">Cargando gastos.</desc>
+            <circle cx="200" cy="200" r="158" fill="none" stroke="#eeeae3" stroke-width="40"/>
+            <g id="rueda-segmentos"></g>
+          </svg>
+          <div class="pres-wheel-center" aria-live="polite">
+            <span id="centro-etiqueta">PRESUPUESTO USADO</span>
+            <strong id="centro-usado">—</strong>
+            <span id="centro-total">Cargando…</span>
+            <b id="centro-porcentaje"></b>
+          </div>
+        </div>
+        <div class="pres-chart-detail">
+          <p class="pres-eyebrow">EN PESOS ARGENTINOS</p>
+          <h3 id="vista-titulo">Todos los gastos</h3>
+          <ul id="pres-leyenda" class="pres-legend" aria-label="Importes por categoría"></ul>
+          <p id="rueda-aviso" class="pres-chart-notice" role="status"></p>
+        </div>
+      </div>
+      <p class="pres-footnote">Novio y Novia incluyen sus gastos propios más el 50 % de los compartidos. En Todos y Compartido se muestra el importe completo, una sola vez. El presupuesto total siempre es el general. Si sobra un centavo al dividir, se asigna al novio.</p>
+    </section>
+
+    <section class="pres-list-card" aria-labelledby="gastos-titulo">
+      <div class="pres-section-heading"><div><h2 id="gastos-titulo">Detalle de gastos</h2><p id="gastos-cantidad">Cargando…</p></div><span class="pres-small" id="cotizaciones-resumen"></span></div>
+      <div class="pres-table-scroll">
+        <table>
+          <thead><tr><th scope="col">Gasto</th><th scope="col">Categoría</th><th scope="col">A cargo de</th><th scope="col">Importe total original</th><th scope="col" id="importe-pesos-titulo">En pesos</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+          <tbody id="tabla-gastos"><tr><td colspan="7" class="pres-empty">Cargando el presupuesto…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="tarjetas-gastos" class="pres-gastos-tarjetas" aria-label="Gastos"></div>
+    </section>
+    <p class="pres-footnote">Las cotizaciones son manuales. Al cambiarlas se actualiza el equivalente en pesos de todos los gastos en esa moneda.</p>
+  </main>
+
+  <dialog id="dialog-configuracion" class="pres-dialog" aria-labelledby="titulo-configuracion">
+    <form id="form-configuracion">
+      <h2 id="titulo-configuracion">Su presupuesto</h2>
+      <p class="pres-muted">Definí el total y las cotizaciones que quieren usar.</p>
+      <label for="config-total">Presupuesto total en pesos (ARS)</label>
+      <input id="config-total" type="number" min="0" step="0.01" required>
+      <div class="pres-form-grid">
+        <div><label for="config-usd">1 dólar (USD) en pesos</label><input id="config-usd" type="number" min="0.000001" max="1000000" step="0.000001" placeholder="Sin configurar"></div>
+        <div><label for="config-eur">1 euro (EUR) en pesos</label><input id="config-eur" type="number" min="0.000001" max="1000000" step="0.000001" placeholder="Sin configurar"></div>
+      </div>
+      <p class="pres-small">Podés dejar una cotización vacía si todavía no tenés gastos en esa moneda.</p>
+      <p class="pres-form-error" role="alert" id="error-configuracion"></p>
+      <div class="pres-form-actions"><button type="button" class="pres-button" data-cerrar>Cancelar</button><button type="submit" class="boton-agregar">Guardar presupuesto</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dialog-gasto" class="pres-dialog" aria-labelledby="titulo-gasto">
+    <form id="form-gasto">
+      <h2 id="titulo-gasto">Agregar gasto</h2>
+      <p class="pres-muted">Un lugar para cada detalle de la boda.</p>
+      <label for="gasto-nombre">Nombre del gasto</label><input id="gasto-nombre" maxlength="120" required placeholder="Ej. Seña del salón">
+      <label for="gasto-descripcion">Descripción</label><textarea id="gasto-descripcion" maxlength="2000" rows="2" placeholder="Qué incluye, condiciones o notas…"></textarea>
+      <div class="pres-form-grid">
+        <div><label for="gasto-importe">Importe</label><input id="gasto-importe" type="number" min="0.01" step="0.01" required placeholder="0,00"></div>
+        <div><label for="gasto-moneda">Moneda</label><select id="gasto-moneda"><option value="ARS">Pesos (ARS)</option><option value="USD">Dólares (USD)</option><option value="EUR">Euros (EUR)</option></select></div>
+      </div>
+      <p id="gasto-cotizacion" class="pres-small"></p>
+      <div class="pres-form-grid">
+        <div><label for="gasto-categoria">Categoría</label><select id="gasto-categoria" required></select></div>
+        <div><label for="gasto-cargo">A cargo de</label><select id="gasto-cargo"><option value="compartido">Compartido (50 % cada uno)</option><option value="novio">Novio</option><option value="novia">Novia</option></select></div>
+        <div><label for="gasto-estado">Estado</label><select id="gasto-estado"><option value="pendiente">Pendiente</option><option value="pagado">Pagado</option></select></div>
+        <div><label for="gasto-fecha">Fecha prevista / de pago</label><input id="gasto-fecha" type="date"></div>
+      </div>
+      <label for="gasto-proveedor">Proveedor (opcional)</label><input id="gasto-proveedor" maxlength="120" placeholder="Ej. Nombre del salón">
+      <p id="error-gasto" class="pres-form-error" role="alert"></p>
+      <div class="pres-form-actions"><button type="button" class="pres-button" data-cerrar>Cancelar</button><button type="submit" class="boton-agregar">Guardar gasto</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/static/presupuesto.js?v=3-proveedores"></script>
+</body>
+</html>

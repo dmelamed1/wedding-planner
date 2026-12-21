@@ -1,0 +1,73 @@
+/* Estilos propios de Invitados: el resto de las secciones usa sus reglas actuales. */
+body[data-seccion=invitados] .invitados-lista { overflow: visible; }
+.invitados-tabla-scroll { overflow-x: auto; max-width: 100%; }
+.invitados-tarjetas { display: none; }
+.invitados-filtros { display: grid; grid-template-columns: minmax(180px, 1.4fr) minmax(170px, 1fr) minmax(150px, 1fr); gap: 16px; align-items: end; margin-bottom: 16px; }
+.invitados-filtros > div { min-width: 0; }
+.invitados-filtros label { display: block; margin-bottom: 8px; color: #66705e; font-size: 13px; }
+.invitados-filtros #buscar-invitado, .invitados-filtros #filtrar-estado, .invitados-filtros #filtrar-parte { width: 100%; min-width: 0; max-width: 100%; margin: 0; min-height: 44px; }
+.invitados-resultados { color: #747b6c; font-size: 13px; line-height: 1.5; margin: 8px 0 18px; }
+.invitados-error, #error-formulario { color: #a23429; font-size: 14px; line-height: 1.5; }
+.invitados-error { padding: 14px; background: #fff1ee; border-radius: 9px; margin-bottom: 12px; }
+#error-formulario:empty { display: none; }
+.invitados-boton { border: 1px solid #d8dcd0; border-radius: 8px; padding: 11px 16px; background: #f5f5f0; color: #526448; cursor: pointer; font: inherit; }
+#reintentar-invitados { margin-bottom: 16px; }
+.invitados-dialog { width: min(500px, calc(100vw - 32px)); max-width: calc(100% - 32px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid #e4e3dc; border-radius: 16px; overflow-y: auto; overscroll-behavior: contain; color: #333; box-shadow: 0 18px 60px #242b2333; }
+.invitados-dialog::backdrop { background: #20251f80; }
+.invitados-form-contenido { padding: 28px; }
+.invitados-form-encabezado { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.invitados-form-encabezado h2 { font: bold 25px Georgia, serif; line-height: 1.25; margin: 4px 0 0; }
+.invitados-cerrar { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid #e2e3da; border-radius: 9px; background: #f5f5f0; color: #5a6750; cursor: pointer; font-size: 27px; line-height: 1; }
+.invitados-dialog #form-invitado { gap: 9px; }
+.invitados-dialog label { font-size: 13px; color: #65705c; margin-top: 5px; }
+.invitados-dialog #form-invitado input, .invitados-dialog #form-invitado select { min-height: 44px; font: inherit; }
+.invitados-dialog .invitados-form-acciones { position: sticky; bottom: 0; background: #fff; padding: 16px 0 12px; margin-top: 8px; box-shadow: 0 -12px 16px #ffffffed; }
+.invitados-dialog button { min-height: 44px; }
+body.invitados-form-abierto { overflow: hidden; }
+
+@media (max-width: 1100px) and (min-width: 901px) {
+    .invitados-filtros { grid-template-columns: 1fr 1fr; }
+    .invitados-busqueda { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+    body[data-seccion=invitados] .estadisticas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+    body[data-seccion=invitados] .tarjeta { min-width: 0; padding: 14px 12px; }
+    body[data-seccion=invitados] .tarjeta h3 { font-size: 12px; line-height: 1.4; }
+    body[data-seccion=invitados] .tarjeta p { font-size: 26px; margin-top: 8px; }
+    body[data-seccion=invitados] #abrir-formulario { width: 100%; min-height: 48px; font-size: 16px; }
+    .invitados-lista { padding: 0; border: 0; background: transparent; min-height: 0; }
+    .invitados-lista > h2 { font-size: 21px; margin-bottom: 18px; }
+    .invitados-filtros { grid-template-columns: 1fr 1fr; gap: 14px 12px; padding: 18px; background: #fff; border: 1px solid #e7e5dc; border-radius: 12px; }
+    .invitados-busqueda { grid-column: 1 / -1; }
+    .invitados-filtros #buscar-invitado, .invitados-filtros #filtrar-estado, .invitados-filtros #filtrar-parte { font-size: 16px; min-height: 48px; padding: 11px 10px; }
+    .invitados-tabla-scroll { display: none; }
+    .invitados-tarjetas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .invitados-tarjeta { min-width: 0; padding: 20px; border: 1px solid #e5e5dc; border-radius: 13px; background: #fff; }
+    .invitados-tarjeta h3 { font: bold 21px Georgia, serif; line-height: 1.35; color: #414c39; overflow-wrap: anywhere; margin: 0 0 8px; }
+    .invitados-parte { display: inline-block; font-size: 12px; color: #6b7b5e; background: #f0f3e9; border-radius: 16px; padding: 5px 10px; margin-bottom: 10px; }
+    .invitados-telefono { font-size: 14px; line-height: 1.5; color: #74796d; overflow-wrap: anywhere; margin-bottom: 16px; }
+    .invitados-tarjeta label { display: block; color: #69725f; font-size: 12px; margin: 5px 0 8px; }
+    .invitados-tarjeta .selector-estado { width: 100%; max-width: none; min-height: 48px; padding: 11px 12px; font: inherit; font-size: 16px; border: 1px solid #dde1d4; border-radius: 8px; }
+    .invitados-tarjeta .selector-estado:disabled { opacity: 1; cursor: default; }
+    .invitados-tarjeta-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .invitados-tarjeta-acciones button { flex: 1 1 100px; min-height: 46px; font: inherit; font-size: 14px; margin: 0; }
+    .invitados-vacio { margin: 0; padding: 32px 20px; text-align: center; color: #7c8372; background: #fff; border: 1px dashed #dadfd0; border-radius: 12px; line-height: 1.6; }
+}
+@media (max-width: 600px) {
+    .invitados-dialog { width: calc(100vw - 24px); max-width: calc(100% - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+    .invitados-form-contenido { padding: 20px; }
+    .invitados-form-encabezado h2 { font-size: 24px; }
+    .invitados-dialog #form-invitado input, .invitados-dialog #form-invitado select { font-size: 16px; min-width: 0; width: 100%; }
+    .invitados-dialog .invitados-form-acciones { gap: 10px; }
+    .invitados-dialog .invitados-form-acciones button { flex: 1 1 120px; padding: 12px; font-size: 15px; }
+}
+@media (max-width: 480px) {
+    .invitados-filtros { grid-template-columns: 1fr; }
+    .invitados-busqueda { grid-column: auto; }
+}
+@media (max-width: 360px) {
+    .invitados-filtros { padding: 16px; }
+    .invitados-dialog .invitados-form-acciones button { flex-basis: 100%; }
+    body[data-seccion=invitados] .tarjeta { padding: 12px 9px; }
+    .invitados-tarjeta { padding: 17px; }
+}

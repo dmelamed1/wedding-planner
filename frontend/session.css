@@ -1,0 +1,133 @@
+[hidden] { display: none !important; }
+.session-perfil { margin-top: 32px; padding-top: 22px; border-top: 1px solid #d5d1c7; display: grid; gap: 10px; overflow-wrap: anywhere; }
+.session-perfil small { color: #64695f; line-height: 1.5; }
+.session-salir { border: 1px solid #d3d6cc; border-radius: 8px; padding: 10px 14px; background: #f4f3ee; color: #46533e; cursor: pointer; font: inherit; }
+.session-boda { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px; color: #4f6048; }
+.session-boda span { border: 1px solid #d5d9cc; border-radius: 20px; padding: 5px 12px; font-size: 12px; }
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; background: #eeece5; }
+.login-card { width: min(100%, 470px); padding: 38px; background: #fff; border: 1px solid #e5e0d5; border-radius: 20px; box-shadow: 0 12px 40px #494b3f0c; }
+.login-card h1 { font-size: 32px; margin-top: 12px; }
+.cuenta-eyebrow { font-size: 11px; font-weight: bold; letter-spacing: 2px; color: #66745e; margin-bottom: 12px; }
+.cuenta-intro, .cuenta-ayuda { color: #707269; line-height: 1.6; }
+.cuenta-ayuda { font-size: 13px; margin-top: 22px; }
+.login-tabs { display: flex; gap: 8px; background: #f3f2ed; border-radius: 10px; padding: 5px; margin: 26px 0; }
+.login-tabs button { flex: 1; border: 0; background: transparent; border-radius: 7px; padding: 11px; color: #555d4e; cursor: pointer; }
+.login-tabs button[aria-pressed=true] { background: white; box-shadow: 0 2px 6px #0000000c; font-weight: bold; }
+.cuenta-main { max-width: 1220px; }
+.cuenta-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+.cuenta-card { padding: 28px; border-radius: 16px; border: 1px solid #e7e3da; background: #fff; margin-bottom: 24px; }
+.cuenta-card h2 { font: bold 23px Georgia, serif; color: #4c5744; margin-bottom: 12px; }
+.cuenta-card h3 { margin: 30px 0 15px; }
+.cuenta-card > p { color: #74766e; font-size: 14px; line-height: 1.6; }
+.cuenta-form { display: grid; gap: 10px; margin-top: 20px; }
+.cuenta-form label, #codigo-creado label { font-size: 13px; color: #64695f; margin-top: 3px; }
+.cuenta-form input, .cuenta-form select, #invitacion-codigo { min-width: 0; width: 100%; padding: 12px; border: 1px solid #dcded6; border-radius: 8px; font: inherit; background: #fff; color: #333; }
+.cuenta-form small { color: #77796f; font-size: 12px; }
+.cuenta-form > button { margin-top: 8px; justify-self: start; }
+.login-card .cuenta-form > button { justify-self: stretch; }
+.cuenta-form fieldset { padding: 18px; border: 1px solid #dcded6; border-radius: 10px; margin-top: 10px; }
+.cuenta-form legend { padding: 0 6px; font-size: 14px; color: #555d4e; }
+.cuenta-permisos { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 15px; }
+.cuenta-permisos label { display: block; margin-bottom: 8px; }
+.cuenta-aviso { padding: 23px; background: #eaf0e3; border: 1px solid #cfdbbf; border-radius: 12px; margin-bottom: 24px; line-height: 1.6; color: #47573e; }
+.cuenta-aviso p { margin: 8px 0 14px; }
+.cuenta-aviso h2 { font-size: 21px; }
+#codigo-creado { margin-top: 25px; }
+#invitacion-codigo { display: block; font-family: monospace; margin: 8px 0 12px; }
+.cuenta-error { color: #a82b2b; margin: 15px 0; line-height: 1.5; }
+.cuenta-error:empty { display: none; }
+.auth-link { border: 0; background: transparent; color: #526448; font: inherit; cursor: pointer; text-decoration: underline; padding: 10px 4px; }
+.auth-mensaje { color: #4c6242; background: #edf1e8; border-radius: 9px; padding: 14px; margin-top: 18px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.auth-mensaje:empty { display: none; }
+.login-card h2 { font: bold 23px Georgia, serif; color: #4c5744; margin: 4px 0 10px; }
+.cuenta-bodas { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; }
+.cuenta-boda { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; border: 1px solid #e4e6de; border-radius: 12px; padding: 20px; }
+.cuenta-boda span, .cuenta-boda small { font-size: 13px; color: #72776a; }
+.cuenta-boda a { text-decoration: none; font-size: 14px; }
+.cuenta-miembro, .cuenta-invitacion { border-top: 1px solid #e9e7df; padding: 20px 0; overflow-wrap: anywhere; }
+.cuenta-miembro p, .cuenta-invitacion p { margin: 8px 0; font-size: 14px; color: #71766a; }
+.cuenta-miembro > button { margin-top: 14px; }
+body[data-lectura=true] [data-edicion], body[data-lectura=true] .boton-editar, body[data-lectura=true] .boton-eliminar,
+body[data-lectura=true] button[data-accion=editar], body[data-lectura=true] button[data-accion=eliminar] { display: none !important; }
+button:disabled { cursor: default; opacity: .55; }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid #66745e; outline-offset: 3px; }
+@media (max-width: 850px) { .cuenta-grid { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 480px) { .login-card { padding: 26px 22px; } .cuenta-card { padding: 22px; } }
+
+/* Navegación y espacios compartidos en todas las secciones. */
+:root { --espacio-pagina: 40px; --altura-cabecera: 80px; }
+body { min-height: 100vh; min-height: 100dvh; }
+.contenido { padding: var(--espacio-pagina); }
+.sidebar {
+    flex: 0 0 240px;
+    width: 240px;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow-y: auto;
+}
+.nav-encabezado { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nav-marca { min-width: 0; }
+.sidebar .nav-marca h2 { margin: 0; font-size: 24px; }
+.nav-boda-actual { display: block; margin-top: 8px; color: #6b7561; font-size: 13px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+.nav-panel { margin-top: 30px; }
+.sidebar nav { gap: 8px; }
+.sidebar nav a { display: flex; align-items: center; min-height: 44px; line-height: 1.4; }
+.sidebar nav a[aria-current=page] { background: #d5d9cc; color: #46533e; font-weight: 600; }
+.nav-toggle { display: none; }
+.saltar-contenido { position: fixed; top: 10px; left: 12px; z-index: 1100; transform: translateY(-200%); padding: 12px 18px; border-radius: 8px; color: #fff; background: #46533e; text-decoration: none; }
+.saltar-contenido:focus { transform: translateY(0); }
+.botones-formulario { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.pres-form-actions { flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+    :root { --espacio-pagina: 24px; }
+    body[data-seccion], body.cuenta-page { flex-direction: column; }
+    .sidebar {
+        flex: none;
+        width: 100%;
+        align-self: stretch;
+        height: auto;
+        min-height: 0;
+        padding: 12px 16px;
+        border-bottom: 1px solid #d8d5ca;
+        overflow: visible;
+        z-index: 30;
+    }
+    .sidebar h2, .sidebar .nav-marca h2 { margin-bottom: 0; font-size: 21px; }
+    .nav-marca { flex: 1; }
+    .nav-boda-actual { margin-top: 3px; font-size: 12px; max-width: 100%; }
+    .nav-toggle { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 9px; min-width: 88px; min-height: 44px; padding: 10px 12px; border: 1px solid #c8cdbf; border-radius: 9px; background: #f8f7f4; color: #46533e; font: inherit; font-size: 14px; cursor: pointer; }
+    .nav-toggle[aria-expanded=true] { background: #d5d9cc; }
+    .nav-icono { width: 17px; height: 14px; background: linear-gradient(#526448, #526448) top / 100% 2px no-repeat, linear-gradient(#526448, #526448) center / 100% 2px no-repeat, linear-gradient(#526448, #526448) bottom / 100% 2px no-repeat; }
+    .sidebar > nav, .nav-panel { display: none; }
+    .sidebar[data-menu-abierto=true] .nav-panel { display: block; }
+    .nav-panel { position: absolute; top: 100%; left: 12px; right: 12px; margin: 0; padding: 16px; border: 1px solid #d8d5ca; border-top: 0; border-radius: 0 0 14px 14px; background: #eeece5; box-shadow: 0 12px 24px #333b3020; max-height: calc(100vh - var(--altura-cabecera) - 16px); max-height: calc(100dvh - var(--altura-cabecera) - 16px); overflow-y: auto; overscroll-behavior: contain; }
+    .sidebar .session-perfil { margin-top: 16px; padding-top: 16px; gap: 8px; }
+    .sidebar .session-salir { text-align: left; }
+    .contenido { width: 100%; }
+    .contenido > header { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+    .contenido h1 { font-size: clamp(27px, 4vw, 32px); overflow-wrap: anywhere; }
+    .session-boda { gap: 8px; margin-bottom: 18px; }
+    .session-boda strong { min-width: 0; overflow-wrap: anywhere; }
+    button { min-height: 44px; }
+    .boton-icono-mesa { min-width: 44px; min-height: 44px; }
+    :is(.contenido form, .modal, .pres-dialog, .login-card) :is(input:not([type=checkbox]):not([type=radio]), select, textarea),
+    #form-invitado input, #form-invitado select, #form-mesa input, #form-mesa select {
+        min-width: 0;
+        max-width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+    html { scroll-padding-top: calc(var(--altura-cabecera) + 12px); }
+}
+@media (min-width: 741px) and (max-width: 900px) {
+    .salon-main { flex: none; min-height: 0; height: calc(100vh - var(--altura-cabecera)); height: calc(100dvh - var(--altura-cabecera)); }
+}
+@media (max-width: 600px) {
+    :root { --espacio-pagina: 16px; }
+    .botones-formulario > button, .pres-form-actions > button { flex: 1 1 140px; }
+}

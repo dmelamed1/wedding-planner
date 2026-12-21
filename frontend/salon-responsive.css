@@ -1,0 +1,48 @@
+.salon-plano-scroll { position: relative; overflow: hidden; touch-action: none; overscroll-behavior: contain; background: #f2efe8; cursor: grab; }
+#plano-mesas { position: absolute; top: 0; left: 0; min-height: 0; transform-origin: 0 0; will-change: transform; }
+.salon-plano-scroll[data-modo=recorrer] :is(.mesa-visual,.objeto-salon) { cursor: pointer; }
+.salon-controles { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 14px 12px; border-bottom: 1px solid #eeece5; }
+.salon-controles > label { font-size: 12px; color: #707967; }
+.salon-controles select, .salon-seleccion select { min-width: 0; padding: 9px; border: 1px solid #dddcd3; border-radius: 8px; background: #fff; color: #495746; font: inherit; font-size: 13px; }
+.salon-zoom { display: flex; align-items: center; gap: 5px; margin-left: auto; }
+.salon-zoom button { border: 1px solid #d8dcd0; background: #f5f6f0; color: #495746; border-radius: 7px; padding: 8px 12px; cursor: pointer; }
+.salon-zoom output { font-size: 12px; color: #65745a; min-width: 46px; text-align: center; }
+.salon-ayuda { font-size: 11px; color: #78826e; padding: 9px 14px 0; line-height: 1.5; }
+#estado-plano:empty { display: none; }
+.salon-seleccion { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 14px; align-items: center; }
+.salon-seleccion label { font-size: 12px; color: #707967; }
+.salon-seleccion select { flex: 1; }
+#ver-detalle { display: none; }
+.salon-detalle .acciones-mesa { flex-wrap: wrap; }
+.salon-dialog { padding: 0; margin: auto; border: 0; border-radius: 16px; width: min(440px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(var(--alto-visible, 100dvh) - 24px); overflow-y: auto; background: white; color: #41483d; }
+.salon-dialog::backdrop, .salon-sheet::backdrop { background: #333b3066; }
+.salon-dialog .salon-modal { width: 100%!important; }
+.salon-dialog .modal-contenido { max-height: none; overflow: visible; box-shadow: none; }
+.salon-sheet { border: 0; background: #fff; padding: 0; width: min(640px,100%); max-width: 100%; max-height: min(86dvh, var(--alto-visible,100dvh)); margin: auto auto 0; border-radius: 20px 20px 0 0; overflow-y: auto; overscroll-behavior: contain; }
+.salon-sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #e9e5dc; color: #495746; background: #fff; position: sticky; top: 0; z-index: 5; }
+.salon-sheet .salon-detalle { border: 0; border-radius: 0; max-height: none; overflow: visible; padding-bottom: max(24px,env(safe-area-inset-bottom)); }
+@media (max-width: 900px) {
+  .salon-main.contenido { height: auto; min-height: 0; overflow: visible; flex: 1; }
+  .salon-layout { display: flex; flex-direction: column; max-height: none; flex: none; }
+  .salon-plano-col { height: auto; min-height: 0; }
+  .salon-plano-scroll { flex: none; height: clamp(300px, 49dvh, 580px); }
+  .salon-layout > .salon-detalle { display: none; }
+  .salon-sheet { top: var(--inicio-detalle, 14dvh); bottom: auto; margin-top: 0; max-height: var(--alto-detalle, 84dvh); }
+  .salon-toolbar { width: 100%; }
+  .salon-toolbar button { flex: 1; }
+  .salon-controles { gap: 8px; }
+  .salon-controles select { flex: 1; min-height: 44px; font-size: 16px; }
+  .salon-zoom { width: 100%; justify-content: space-between; }
+  .salon-zoom button { min-width: 44px; min-height: 44px; }
+  .salon-seleccion label { flex-basis: 100%; }
+  .salon-seleccion select { width: 100%; flex-basis: 100%; min-height: 44px; font-size: 16px; }
+  #ver-detalle { display: block; width: 100%; }
+  .salon-detalle .resultados-invitados-mesa { max-height: none; overflow: visible; }
+  .salon-detalle .invitado-mesa { grid-template-columns: minmax(0,1fr); }
+  .salon-detalle .acciones-invitado-mesa { justify-content: flex-end; }
+  .salon-detalle .acciones-mesa button { min-height: 44px; padding: 10px 14px; font-size: 13px; }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .salon-main { height: auto; min-height: 100dvh; overflow: visible; }
+  .salon-layout { min-height: 560px; }
+}

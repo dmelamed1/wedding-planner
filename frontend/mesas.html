@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Diseñador del salón - Wedding Planner</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/salon.css?v=texto-horizontal-5">
+  <link rel="stylesheet" href="/static/session.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <link rel="stylesheet" href="/static/salon-responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+<body data-seccion="mesas">
+  <aside class="sidebar">
+    <h2>Wedding Planner</h2>
+    <nav>
+      <a href="/">Invitados</a>
+      <a href="/mesas/vista" class="activo">Mesas</a>
+      <a href="/proveedores/vista">Proveedores</a>
+      <a href="/presupuesto/vista">Presupuesto</a>
+      <a href="/checklist/vista">Checklist</a>
+    </nav>
+  </aside>
+  <main class="contenido salon-main">
+    <header class="salon-header">
+      <div><h1>Diseñador del salón</h1><p>Organizá las mesas y los espacios de tu boda.</p></div>
+      <div class="salon-toolbar">
+        <button id="agregar-mesa" data-edicion class="boton-agregar">+ Mesa</button>
+        <button id="agregar-objeto" data-edicion class="boton-secundario">+ Objeto</button>
+      </div>
+    </header>
+    <section class="salon-layout">
+      <div class="salon-plano-col">
+        <div class="salon-plano-header"><strong>Plano del salón</strong><span>Cada cuadrícula = 1 m</span></div>
+        <div class="salon-controles" aria-label="Controles del plano">
+          <label for="modo-plano">Gesto</label><select id="modo-plano"><option value="recorrer">Recorrer plano</option><option value="mover">Mover elementos</option></select>
+          <div class="salon-zoom"><button id="zoom-menos" type="button" aria-label="Alejar plano">−</button><output id="zoom-valor" aria-label="Escala de visualización">100 %</output><button id="zoom-mas" type="button" aria-label="Acercar plano">+</button><button id="zoom-ajustar" type="button">Ver todo</button></div>
+        </div>
+        <div class="salon-plano-scroll" tabindex="0" role="region" aria-label="Plano interactivo del salón" aria-describedby="ayuda-plano"><div id="plano-mesas"></div></div>
+        <p id="ayuda-plano" class="salon-ayuda">Un toque selecciona · Dos dedos acercan o alejan · Elegí Mover elementos para ubicarlos.</p>
+        <p id="estado-plano" class="salon-ayuda" role="status"></p>
+        <div class="salon-seleccion"><label for="seleccionar-elemento">Ir a una mesa u objeto</label><select id="seleccionar-elemento"><option value="">Elegí un elemento</option></select><button id="ver-detalle" class="boton-secundario" type="button" disabled>Ver detalle</button></div>
+      </div>
+      <aside id="detalle-mesa" class="salon-detalle"><h2>Seleccioná una mesa</h2><p>Sus invitados aparecerán acá.</p></aside>
+    </section>
+  </main>
+  <dialog id="modal-mesa" class="salon-dialog" aria-labelledby="titulo-modal-mesa">
+    <div class="modal-contenido salon-modal">
+      <h2 id="titulo-modal-mesa">Agregar mesa</h2>
+      <form id="form-mesa">
+        <label for="nombre-mesa">Nombre de la mesa</label><input id="nombre-mesa" required placeholder="Ej. Mesa 1">
+        <label for="forma-mesa">Forma</label><select id="forma-mesa"><option value="redonda">Redonda</option><option value="rectangular">Rectangular</option></select>
+        <label for="capacidad-mesa">Capacidad</label><input id="capacidad-mesa" type="number" min="1" max="24" value="8" required>
+        <p id="error-mesa" class="salon-error"></p>
+        <div class="botones-formulario"><button type="button" id="cancelar-mesa" class="boton-secundario">Cancelar</button><button id="guardar-mesa" type="submit" class="boton-agregar">Crear mesa</button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="modal-objeto" class="salon-dialog" aria-labelledby="titulo-modal-objeto">
+    <div class="modal-contenido salon-modal">
+      <h2 id="titulo-modal-objeto">Agregar elemento del salón</h2>
+      <form id="form-objeto">
+        <label for="tipo-objeto">Tipo de elemento</label>
+        <select id="tipo-objeto"><option value="pista">Pista de baile</option><option value="novios">Mesa de novios</option><option value="dj">Cabina DJ</option><option value="barra">Barra</option><option value="buffet">Buffet / mesa dulce</option><option value="escenario">Escenario</option><option value="otro">Otro</option></select>
+        <label for="nombre-objeto">Nombre</label><input id="nombre-objeto" required value="Pista de baile">
+        <label for="ancho-objeto">Ancho (metros)</label><input id="ancho-objeto" type="number" min="0.1" step="any" value="5" required>
+        <label for="largo-objeto">Largo (metros)</label><input id="largo-objeto" type="number" min="0.1" step="any" value="4" required>
+        <p id="error-objeto" class="salon-error"></p>
+        <div class="botones-formulario"><button type="button" id="cancelar-objeto" class="boton-secundario">Cancelar</button><button id="guardar-objeto" type="submit" class="boton-agregar">Agregar objeto</button></div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="detalle-movil" class="salon-sheet" aria-label="Detalle del elemento seleccionado"><div class="salon-sheet-heading"><strong>Detalle del salón</strong><button id="cerrar-detalle" type="button" class="boton-secundario">Cerrar ✕</button></div><div id="detalle-movil-contenido"></div></dialog>
+  <script src="/static/mesas.js?v=texto-horizontal-5" type="module"></script>
+</body>
+</html>

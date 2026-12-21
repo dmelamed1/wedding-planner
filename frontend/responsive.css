@@ -1,0 +1,77 @@
+/* Ajustes de presentación: los datos y permisos siguen en sus módulos originales. */
+main, section, article, fieldset { min-width: 0; }
+textarea:focus-visible { outline: 2px solid #66745e; outline-offset: 3px; }
+dialog { overscroll-behavior: contain; }
+body:has(dialog[open]) { overflow: hidden; }
+.pres-gastos-tarjetas { display: none; }
+.pres-gasto-card { padding: 18px 0; border-top: 1px solid #e9e5dc; }
+.pres-gasto-card h3 { font-size: 16px; color: #495746; overflow-wrap: anywhere; }
+.pres-gasto-card p { margin: 8px 0; font-size: 13px; line-height: 1.6; color: #777e70; overflow-wrap: anywhere; white-space: pre-line; }
+.pres-gasto-card dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 9px; margin: 15px 0; font-size: 13px; }
+.pres-gasto-card dt { color: #777e70; }
+.pres-gasto-card dd { text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pres-gasto-card .pres-row-actions { min-width: 0; }
+#invitacion-codigo { resize: none; line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .contenido.presupuesto-main, .contenido.checklist-main { padding: var(--espacio-pagina); }
+  .pres-table-scroll { display: none; }
+  .pres-gastos-tarjetas { display: block; }
+  .pres-dialog, .invitados-dialog, .salon-dialog { max-height: calc(var(--alto-visible, 100dvh) - 24px); overscroll-behavior: contain; }
+  .pres-dialog, .invitados-dialog, .salon-dialog { top: calc(var(--inicio-visible, 0px) + 12px); bottom: auto; margin-top: 0; }
+  dialog :is(input:not([type=checkbox]), select, textarea), .prov-filtros :is(input, select), .salon-detalle :is(input, select) { font-size: 16px; min-height: 44px; max-width: 100%; min-width: 0; }
+  .pres-form-actions, .salon-modal .botones-formulario { position: sticky; bottom: -1px; padding: 14px 0 max(12px, env(safe-area-inset-bottom)); background: white; border-top: 1px solid #eeece5; z-index: 2; }
+  .pres-row-actions :is(button,a), .prov-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; font-size: 13px; padding: 10px 12px; }
+  .pres-legend li { flex-wrap: wrap; }
+  .pres-legend .pres-category-name { min-width: 80px; overflow-wrap: anywhere; }
+  .pres-legend strong { max-width: 100%; overflow-wrap: anywhere; }
+  .pres-wheel-center strong { font-size: clamp(17px, 5.5vw, 28px); }
+  .pres-wheel-center { width: 61%; }
+  .pres-wheel-center > span:first-child { margin-bottom: 7px; }
+  .pres-wheel-center > span:nth-of-type(2) { margin: 7px 0; overflow-wrap: anywhere; }
+  .pres-wheel-center b { padding: 5px 8px; }
+  .prov-card-heading > div { min-width: 0; }
+  .prov-card-footer { align-items: stretch; }
+  .prov-actions { width: 100%; }
+  .prov-actions button { flex: 1 1 auto; }
+  .prov-contact a { display: inline-flex; align-items: center; min-height: 44px; }
+  .prov-pagos-lista { max-height: none; overflow: visible; }
+  .prov-pagos-lista li > div { min-width: 0; overflow-wrap: anywhere; }
+  .prov-pagos-resumen { overflow-wrap: anywhere; }
+  .cuenta-bodas { grid-template-columns: repeat(auto-fit, minmax(min(220px,100%),1fr)); }
+  .cuenta-card, .cuenta-aviso { overflow-wrap: anywhere; }
+  .cuenta-form fieldset { min-width: 0; }
+  .cuenta-form > button { justify-self: stretch; }
+  .checklist-tarea { min-height: 44px; }
+  .checklist-tarea input { width: 24px; height: 24px; }
+  .checklist-acciones button { min-width: 66px; }
+}
+@media (max-width: 600px) {
+  .pres-header-actions { padding-top: 0; }
+  .pres-chart-layout { padding: 8px 0 18px; gap: 20px; }
+  .pres-chart-detail { padding: 0; }
+  .pres-chart-card, .pres-list-card, .checklist-card { padding: 18px; }
+  .pres-dialog { padding: 20px; }
+  .pres-filters, .checklist-filtros { width: 100%; }
+  .pres-filters button, .checklist-filtros button { flex: 1; padding: 10px 6px; }
+  .checklist-heading { gap: 16px; }
+  #form-tarea { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+  .checklist-fila { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .checklist-tarea { grid-column: 1 / -1; }
+  .checklist-acciones { margin-left: 0; justify-self: end; }
+  .checklist-responsable { justify-self: start; margin-left: 37px; }
+  .prov-money { grid-template-columns: 1fr; gap: 12px; }
+  .prov-money > div { display: flex; justify-content: space-between; gap: 14px; }
+  .prov-money span { margin: 0; font-size: 12px; }
+  .prov-money strong { font-size: 14px; text-align: right; }
+  .login-page { padding: 20px 12px; }
+  .login-card { padding: 26px 20px; }
+  .login-card h1 { font-size: 29px; }
+  .cuenta-card { padding: 20px; }
+  .cuenta-aviso { padding: 18px; }
+  .cuenta-permisos { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .prov-filtros { grid-template-columns: 1fr; }
+  .prov-pagos-heading > button, .proveedores-page header > button { width: 100%; }
+  .pres-row-actions > :is(a,button) { flex: 1 1 auto; }
+}

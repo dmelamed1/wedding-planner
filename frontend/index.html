@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/session.css">
+    <link rel="stylesheet" href="/static/invitados.css">
+  <link rel="stylesheet" href="/static/responsive.css?v=1">
+  <script type="module" src="/static/viewport.js"></script>
+</head>
+
+<body data-seccion="invitados">
+
+    <aside class="sidebar">
+        <h2>Wedding Planner</h2>
+
+        <nav>
+            <a href="#" class="activo">Invitados</a>
+            <a href="/mesas/vista">Mesas</a>
+            <a href="/proveedores/vista">Proveedores</a>
+            <a href="/presupuesto/vista">Presupuesto</a>
+            <a href="/checklist/vista">Checklist</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <div>
+                <h1>Lista de invitados</h1>
+                <p>Organizá a todos los invitados de tu boda</p>
+            </div>
+
+            <button class="boton-agregar" id="abrir-formulario" data-edicion>
+                + Agregar invitado
+            </button>
+        </header>
+
+        <section class="estadisticas">
+            <div class="tarjeta">
+                <h3>Total invitados</h3>
+                <p id="total-invitados">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Confirmados</h3>
+                <p id="total-confirmados">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Pendientes</h3>
+                <p id="total-pendientes">0</p>
+            </div>
+        </section>
+
+        <section class="tabla-contenedor invitados-lista" aria-labelledby="titulo-invitados">
+            <h2 id="titulo-invitados">Todos los invitados</h2>
+            <div class="invitados-filtros">
+              <div class="invitados-busqueda">
+                <label for="buscar-invitado">Buscar invitado</label>
+                <input type="search" id="buscar-invitado" placeholder="Nombre o apellido..." autocomplete="off">
+              </div>
+              <div>
+                <label for="filtrar-estado">Estado</label>
+                <select id="filtrar-estado">
+                <option value="todos">Todos los estados</option>
+                <option value="pendiente">Pendientes</option>
+                <option value="invitacion_enviada">Invitación enviada</option>
+                <option value="confirmado">Confirmados</option>
+                <option value="rechazado">Rechazados</option>
+                </select>
+              </div>
+              <div>
+                <label for="filtrar-parte">De parte de</label>
+                <select id="filtrar-parte" aria-label="Filtrar de parte de quién viene">
+                <option value="todos">De parte de: todos</option>
+                <option value="novio">Novio</option>
+                <option value="novia">Novia</option>
+                <option value="sin_definir">Sin definir</option>
+                </select>
+              </div>
+            </div>
+            <p id="resultados-invitados" class="invitados-resultados" role="status">Cargando invitados…</p>
+            <div id="error-lista-invitados" class="invitados-error" role="alert" hidden></div>
+            <button id="reintentar-invitados" type="button" class="invitados-boton" hidden>Volver a cargar</button>
+            <div id="vista-invitados" aria-busy="true">
+              <div class="invitados-tabla-scroll">
+              <table aria-label="Lista de invitados">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Estado</th>
+                        <th>Teléfono</th>
+                        <th>De parte de</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-invitados"><tr><td colspan="6" class="sin-resultados">Cargando invitados…</td></tr></tbody>
+            </table>
+              </div>
+              <div id="tarjetas-invitados" class="invitados-tarjetas" role="list" aria-label="Lista de invitados"></div>
+            </div>
+        </section>
+
+
+        <dialog id="modal-invitado" class="invitados-dialog" aria-labelledby="titulo-formulario">
+            <div class="invitados-form-contenido">
+                <div class="invitados-form-encabezado">
+                    <h2 id="titulo-formulario">Agregar invitado</h2>
+                    <button id="cerrar-formulario" class="invitados-cerrar" type="button" aria-label="Cerrar formulario"><span aria-hidden="true">×</span></button>
+                </div>
+
+                <form id="form-invitado">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" autocomplete="given-name" required>
+
+                    <label for="apellido">Apellido</label>
+                    <input id="apellido" type="text" autocomplete="family-name" required>
+
+                    <label for="telefono">Teléfono</label>
+                    <input id="telefono" type="tel" autocomplete="tel">
+
+                    <label for="de-parte-de">De parte de</label>
+                    <select id="de-parte-de">
+                        <option value="sin_definir">Sin definir</option>
+                        <option value="novio">Novio</option>
+                        <option value="novia">Novia</option>
+                    </select>
+
+                    <label for="estado">Estado</label>
+                    <select id="estado">
+                        <option value="pendiente">Pendiente</option>
+                        <option value="invitacion_enviada">Invitación enviada</option>
+                        <option value="confirmado">Confirmado</option>
+                        <option value="rechazado">Rechazado</option>
+                    </select>
+
+                    <label for="restriccion">Restricción alimentaria</label>
+                    <input id="restriccion" type="text">
+
+                    <p id="error-formulario" role="alert"></p>
+                    <div class="botones-formulario invitados-form-acciones">
+                        <button type="button" id="cancelar" class="invitados-boton">Cancelar</button>
+                        <button type="submit" class="boton-agregar" id="guardar-invitado">
+                            Guardar invitado
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+
+    </main>
+<script src="/static/script.js?v=invitados-responsive-2" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+.presupuesto-page { color: #41483d; }
+.presupuesto-page .sidebar { flex-shrink: 0; }
+.presupuesto-main { max-width: 1800px; width: 100%; }
+.presupuesto-main header { align-items: flex-start; flex-wrap: wrap; }
+.presupuesto-main h1 { font-weight: normal; font-size: clamp(28px, 2.8vw, 38px); }
+.presupuesto-page .pres-eyebrow { color: #87917e; font-size: 10px; font-weight: 700; letter-spacing: 1.7px; margin-bottom: 12px; }
+.pres-header-actions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 12px; }
+.presupuesto-page button { font-family: inherit; font-size: 13px; }
+.pres-button { border: 1px solid #dedfd5; color: #55634c; background: #fff; border-radius: 8px; padding: 11px 15px; cursor: pointer; }
+.pres-button:hover { background: #edf0e9; }
+.presupuesto-page button:disabled { opacity: .5; cursor: wait; }
+.presupuesto-page :focus-visible { outline: 3px solid #a5b296; outline-offset: 3px; }
+.pres-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+.pres-overview article { padding: 24px; border: 1px solid #e6e4db; background: #fff; border-radius: 12px; min-width: 0; }
+.pres-overview article:first-child { background: #edf0e7; border-color: #dce2d3; }
+.pres-overview span { display: block; font-size: 12px; color: #75806e; }
+.pres-overview strong { display: block; margin: 12px 0 9px; font-size: clamp(20px, 2vw, 28px); font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pres-overview small { font-size: 11px; color: #919587; }
+.pres-chart-card, .pres-list-card { background: #fff; border: 1px solid #e6e4db; border-radius: 14px; padding: 28px; margin-bottom: 24px; }
+.pres-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.pres-section-heading h2 { font-family: Georgia, serif; font-weight: normal; font-size: 23px; margin: 0 0 7px; }
+.pres-section-heading p { color: #919187; font-size: 12px; margin: 0; }
+.pres-filters { border: 0; border-radius: 9px; background: #f4f4ef; padding: 4px; display: flex; gap: 2px; flex-wrap: wrap; }
+.pres-filters button { background: transparent; color: #85897f; border: 0; padding: 9px 14px; border-radius: 7px; cursor: pointer; }
+.pres-filters button[aria-pressed="true"] { color: #fff; background: #6c7d61; box-shadow: 0 2px 4px #43523c15; }
+.pres-chart-layout { display: grid; grid-template-columns: minmax(280px, 1.2fr) minmax(230px, 1fr); align-items: center; gap: 36px; padding: 14px 16px 18px; }
+.pres-wheel-wrap { position: relative; width: 100%; max-width: 460px; justify-self: center; }
+.pres-wheel-wrap svg { display: block; width: 100%; height: auto; }
+.pres-wheel-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 65%; text-align: center; pointer-events: none; }
+.pres-wheel-center > span:first-child { display: block; font-size: 10px; letter-spacing: 1.4px; color: #8b9383; margin-bottom: 12px; }
+.pres-wheel-center strong { display: block; font-size: clamp(20px, 2.3vw, 33px); font-weight: 500; letter-spacing: -.7px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pres-wheel-center > span:nth-of-type(2) { display: block; margin: 10px 0 14px; font-size: 11px; color: #91968b; }
+.pres-wheel-center b { display: inline-block; padding: 6px 12px; background: #edf1e8; border-radius: 20px; font-size: 12px; color: #718168; font-weight: normal; }
+.pres-wheel-center b:empty { display: none; }
+.pres-wheel-center b.pres-over { background: #fff0eb; color: #ad604b; }
+.pres-chart-detail h3 { font-size: 22px; font-family: Georgia, serif; font-weight: normal; margin: 0 0 24px; }
+.pres-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+.pres-legend li { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.pres-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.pres-legend .pres-category-name { flex: 1; }
+.pres-legend strong { font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pres-chart-notice { font-size: 12px; line-height: 1.6; margin-top: 23px; color: #8b927e; }
+.pres-chart-notice.pres-over { color: #ac5a48; }
+.pres-footnote { color: #94988d; font-size: 11px; line-height: 1.6; }
+.pres-chart-card > .pres-footnote { border-top: 1px solid #f0eee7; padding-top: 16px; }
+.pres-list-card .pres-section-heading { margin-bottom: 20px; }
+.pres-small { font-size: 11px; color: #898f80; line-height: 1.6; }
+.pres-table-scroll { overflow-x: auto; }
+.pres-list-card table { min-width: 850px; font-size: 12px; }
+.pres-list-card th { font-size: 11px; font-weight: normal; white-space: nowrap; padding: 12px 10px; background: #fafaf7; }
+.pres-list-card td { padding: 17px 10px; vertical-align: middle; }
+.pres-gasto-nombre { display: block; font-weight: 600; color: #535e4a; margin-bottom: 5px; overflow-wrap: anywhere; max-width: 240px; }
+.pres-gasto-nota { display: block; font-size: 11px; color: #929689; line-height: 1.5; white-space: pre-line; max-width: 240px; overflow-wrap: anywhere; }
+.pres-amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pres-badge { display: inline-block; font-size: 10px; border-radius: 20px; padding: 5px 9px; background: #f0f0e9; color: #7f856f; }
+.pres-badge.pagado { background: #edf4e9; color: #6b8059; }
+.pres-badge.pendiente { background: #fbf1e4; color: #ac8a55; }
+.pres-row-actions { display: flex; flex-wrap: wrap; gap: 5px; min-width: 160px; }
+.pres-row-actions a { font-size: 11px; padding: 6px 8px; text-decoration: none; }
+.pres-row-actions button { font-size: 11px; padding: 6px 8px; border-radius: 5px; border: 1px solid #e6e8df; background: #fff; color: #758168; cursor: pointer; }
+.pres-row-actions button[data-accion="eliminar"] { color: #b07765; }
+.pres-empty { text-align: center; padding: 45px 15px !important; color: #929689; }
+.pres-error-banner { padding: 15px; border-radius: 8px; background: #fff0ea; color: #a65d4c; margin-bottom: 14px; font-size: 13px; }
+.presupuesto-page [hidden] { display: none !important; }
+.pres-dialog { border: 0; border-radius: 15px; background: white; color: #41483d; padding: 30px; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; margin: auto; box-shadow: 0 20px 70px #242b2333; }
+.pres-dialog::backdrop { background: #333b305e; }
+.pres-dialog h2 { font-family: Georgia, serif; font-size: 25px; font-weight: normal; margin-bottom: 9px; }
+.pres-muted { color: #8d9386; font-size: 12px; margin-bottom: 23px; }
+.pres-dialog label { display: block; font-size: 12px; color: #6c7663; margin: 14px 0 7px; }
+.pres-dialog input, .pres-dialog select, .pres-dialog textarea { width: 100%; border: 1px solid #dddfd4; border-radius: 7px; background: #fff; color: #41483d; font-family: inherit; font-size: 14px; padding: 11px 12px; }
+.pres-dialog textarea { resize: vertical; }
+.pres-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.pres-form-grid > div { min-width: 0; }
+.pres-form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 23px; }
+.pres-form-error { color: #ae604b; font-size: 12px; margin-top: 15px; line-height: 1.5; }
+.pres-form-error:empty { display: none; }
+.pres-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1150px) {
+  .pres-chart-layout { gap: 16px; padding-left: 0; padding-right: 0; }
+  .presupuesto-main { padding: 28px; }
+  .pres-overview article { padding: 18px; }
+}
+@media (max-width: 950px) {
+  .pres-chart-layout { grid-template-columns: 1fr; }
+  .pres-chart-detail { padding: 0 12px 18px; }
+  .pres-wheel-center strong { font-size: 28px; }
+}
+@media (max-width: 600px) {
+  .pres-overview { grid-template-columns: 1fr; gap: 10px; }
+  .pres-chart-card, .pres-list-card { padding: 19px; }
+  .presupuesto-main { padding: 20px 14px; }
+  .pres-header-actions { width: 100%; }
+  .pres-header-actions button { flex: 1; }
+  .pres-filters { width: 100%; }
+  .pres-filters button { flex: 1; padding: 9px 6px; }
+  .pres-form-grid { grid-template-columns: 1fr; }
+  .pres-dialog { padding: 24px; }
+  .pres-wheel-center strong { font-size: 22px; }
+  .pres-wheel-center > span:first-child { font-size: 9px; letter-spacing: .7px; }
+}
